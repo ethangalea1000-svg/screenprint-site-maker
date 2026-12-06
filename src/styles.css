@@ -186,7 +186,7 @@
   border-bottom-width: 4px;
   border-radius: 1rem;
   font-weight: 800;
-  transition: all 150ms;
+  transition: transform 200ms ease-out, border-width 200ms ease-out, background-color 200ms ease-out, color 200ms ease-out, box-shadow 200ms ease-out;
   &:active:not(:disabled) { border-bottom-width: 2px; transform: translateY(2px); }
   &:disabled { opacity: .5; cursor: not-allowed; }
 }
