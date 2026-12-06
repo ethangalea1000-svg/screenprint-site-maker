@@ -70,7 +70,7 @@ function Home() {
                   to="/lecon"
                   search={{ unit: unit.id }}
                   aria-label={`Passer le test de l'unité ${ui + 1} : ${unit.title}`}
-                  className="mt-4 inline-flex rounded-xl border-2 border-primary-foreground/50 px-5 py-2 font-extrabold text-primary-foreground underline-offset-4 hover:bg-primary-foreground/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground"
+                  className="mt-4 inline-flex rounded-xl border-2 border-primary-foreground/50 px-5 py-2 font-extrabold text-primary-foreground underline-offset-4 transition-all hover:bg-primary-foreground/10 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground"
                 >
                   Passer le test
                 </Link>
