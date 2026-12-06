@@ -264,7 +264,7 @@ export function LessonSession({
         )}
       </main>
 
-      <footer className={`-mx-4 border-t-2 px-4 py-6 ${status === "correct" ? "border-success bg-success-soft" : status === "wrong" ? "border-danger bg-danger-soft" : "border-border"}`}>
+      <footer className={`-mx-4 border-t-2 px-4 py-6 ${checked ? "motion-safe:animate-[monter_200ms_ease-out]" : ""} ${status === "correct" ? "border-success bg-success-soft" : status === "wrong" ? "border-danger bg-danger-soft" : "border-border"}`}>
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="flex items-start gap-3 font-black" role="status" aria-live="polite">
             {checked && reviewAudio && <SpeakButton text={reviewAudio} label="Écouter la bonne réponse" />}
@@ -294,7 +294,7 @@ export function LessonSession({
 
       {outOfHearts && (
         <div role="dialog" aria-modal="true" aria-labelledby="no-hearts-title" className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/60 p-6">
-          <div className="w-full max-w-sm rounded-3xl bg-background p-8 text-center">
+          <div className="w-full max-w-sm rounded-3xl bg-background p-8 text-center motion-safe:animate-[pop_180ms_ease-out]">
             <Heart className="mx-auto mb-4 size-16 fill-heart text-heart" />
             <h2 id="no-hearts-title" className="mb-2 text-2xl font-black">Plus de cœurs !</h2>
             <p className="mb-6 text-muted-foreground">Recharge tes vies pour continuer la leçon.</p>
