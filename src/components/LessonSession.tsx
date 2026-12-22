@@ -170,8 +170,8 @@ export function LessonSession({
   const spokenMissing = ex.type === "SPEAK" && status === "wrong" && heard.length ? missingWords(ex.phrase, heard[0]!) : [];
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-2xl flex-col px-4">
-      <header className="flex items-center gap-3 py-6 sm:gap-4">
+    <div className="mx-auto flex min-h-screen max-w-2xl flex-col px-4 pb-6">
+      <header className="flex items-center gap-3 py-3 sm:gap-4 sm:py-5">
         <Link to="/" aria-label={onFinish ? "Quitter le test et revenir au parcours" : "Quitter la leçon et revenir au parcours"} className="shrink-0 rounded-lg p-2 text-muted-foreground hover:bg-muted"><X /></Link>
         <div className="relative h-4 min-w-0 flex-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label={onFinish ? "Progression du test d'unité" : "Progression de la leçon"} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
           <div className="absolute inset-y-0 left-0 rounded-full bg-primary transition-all duration-300 ease-out" style={{ width: `${progress}%` }} />
@@ -181,16 +181,16 @@ export function LessonSession({
         <span aria-label={`${user.current_hearts} cœurs`} className="flex shrink-0 items-center gap-1 font-black text-heart"><Heart aria-hidden className="size-5 fill-current" />{user.current_hearts}</span>
       </header>
 
-      <main className="flex-1 py-6">
+      <main className="pt-3">
         {onFinish && <p className="mb-2 text-sm font-extrabold uppercase text-primary">Test de validation · 80 % requis</p>}
         <p className="mb-2 text-sm font-extrabold uppercase text-muted-foreground">{INSTRUCTION[ex.type]}</p>
-        <div className="mb-8 flex items-start gap-3">
+        <div className="mb-4 flex items-start gap-3">
           <h1 className="min-w-0 flex-1 text-2xl font-black">{ex.question}</h1>
           <SpeakButton text={ex.question} lang="fr-FR" label="Écouter la consigne" />
         </div>
 
         {(ex.type === "LISTEN" || ex.type === "TYPE" || (ex.type === "MCQ" && ex.audio)) && (
-          <div className="mb-8 flex items-end gap-4">
+          <div className="mb-4 flex items-end gap-4">
             <SpeakButton text={ex.audio!} big label="Écouter l'audio" />
             <SpeakButton text={ex.audio!} slow label="Écouter l'audio lentement" />
             {ex.type === "MCQ" && <span className="pb-2 text-xl font-black">{ex.audio}</span>}
@@ -198,16 +198,16 @@ export function LessonSession({
         )}
 
         {ex.type === "MCQ" || ex.type === "LISTEN" ? (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2 sm:gap-3">
             {ex.options.map((opt) => (
               <button key={opt} aria-pressed={choice === opt} onClick={() => pick(opt)}
-                className={`btn-3d px-4 py-4 text-left text-lg ${state(choice === opt)}`}>
+                className={`btn-3d min-h-11 px-4 py-2.5 text-left text-lg ${state(choice === opt)}`}>
                 {opt}
               </button>
             ))}
           </div>
         ) : ex.type === "REORDER" ? (
-          <div className="space-y-8">
+          <div className="space-y-4">
             <div aria-label="Zone cible" className={`flex min-h-16 flex-wrap gap-2 border-b-2 border-t-2 py-3 ${checked ? state(true).split(" ").slice(0, 2).join(" ") : "border-border"}`}>
               {selectedWords.map((i) => (
                 <button key={i} onClick={() => removeWord(i)} className="btn-3d border-border bg-background px-4 py-2">{ex.options[i]}</button>
@@ -262,35 +262,37 @@ export function LessonSession({
             )}
           </div>
         )}
-      </main>
-
-      <footer className={`-mx-4 border-t-2 px-4 py-6 ${checked ? "motion-safe:animate-[monter_200ms_ease-out]" : ""} ${status === "correct" ? "border-success bg-success-soft" : status === "wrong" ? "border-danger bg-danger-soft" : "border-border"}`}>
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <div className="flex items-start gap-3 font-black" role="status" aria-live="polite">
-            {checked && reviewAudio && <SpeakButton text={reviewAudio} label="Écouter la bonne réponse" />}
-            <div>
-              {status === "correct" && <span className="text-xl text-success-shade">{PRAISE[(index + correctCount) % PRAISE.length]}</span>}
-              {status === "wrong" && (
-                <span className="text-danger-shade">
-                  Bonne réponse : {correctText}
-                  {spokenMissing.length > 0 && <span className="mt-1 block font-bold">Mots non reconnus : {spokenMissing.join(", ")}. Réessaie en articulant ces mots.</span>}
-                  {ex.explanation && <span className="mt-1 block font-bold">{ex.explanation}</span>}
-                </span>
-              )}
+        <div role="group" aria-label="Vérification de la réponse" data-result={checked ? status : undefined}
+          className="lesson-check-summary mt-3 rounded-2xl border px-3 py-3 sm:px-4"
+          style={checked ? { borderColor: `var(--${status === "correct" ? "success" : "danger"})`, background: `var(--${status === "correct" ? "success" : "danger"}-soft)` } : undefined}>
+          <div className="flex flex-col gap-3">
+            <div className={checked ? "flex items-start gap-3 font-black" : "sr-only"} role="status" aria-live="polite">
+              {checked && reviewAudio && <SpeakButton text={reviewAudio} label="Écouter la bonne réponse" />}
+              <div>
+                {status === "correct" && <span className="text-xl text-success-shade">{PRAISE[(index + correctCount) % PRAISE.length]}</span>}
+                {status === "wrong" && (
+                  <span className="text-danger-shade">
+                    <strong>Bonne réponse : {correctText}</strong>
+                    {spokenMissing.length > 0 && <span className="mt-1 block font-bold">Mots non reconnus : {spokenMissing.join(", ")}. Réessaie en articulant ces mots.</span>}
+                    {ex.explanation && <span className="mt-1 block font-bold">{ex.explanation}</span>}
+                  </span>
+                )}
+              </div>
             </div>
+            {checked ? (
+              <button onClick={next} className="lesson-check-next btn-3d w-full px-10 py-3 uppercase"
+                style={{ borderColor: "var(--primary-shade)", background: "var(--primary)", color: "#182024" }}>
+                Continuer
+              </button>
+            ) : (
+              <button onClick={check} disabled={!hasAnswer || recording}
+                className="btn-3d w-full border-primary-shade bg-primary px-10 py-3 uppercase text-primary-foreground sm:w-auto">
+                Vérifier
+              </button>
+            )}
           </div>
-          {checked ? (
-            <button onClick={next} className={`btn-3d w-full px-10 py-3 uppercase text-primary-foreground sm:w-auto ${status === "correct" ? "border-success-shade bg-success" : "border-danger-shade bg-danger"}`}>
-              Continuer
-            </button>
-          ) : (
-            <button onClick={check} disabled={!hasAnswer || recording}
-              className="btn-3d w-full border-primary-shade bg-primary px-10 py-3 uppercase text-primary-foreground sm:w-auto">
-              Vérifier
-            </button>
-          )}
         </div>
-      </footer>
+      </main>
 
       {outOfHearts && (
         <div role="dialog" aria-modal="true" aria-labelledby="no-hearts-title" className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/60 p-6">
