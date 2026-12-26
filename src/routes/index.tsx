@@ -59,6 +59,7 @@ function Home() {
           </div>
           <p className="text-sm font-bold text-muted-foreground">{completedCount} / {ALL_LESSONS.length} leçons terminées · {UNITS.length} {UNITS.length === 1 ? "unité" : "unités"} · du niveau A1 aux notions avancées (C2)</p>
         </section>
+        <p className="mb-8 rounded-2xl border border-border bg-card px-4 py-3 text-sm leading-relaxed text-foreground">Langue garde ta progression, tes cœurs, ton XP et ta série dans ce navigateur. Les polices sont chargées depuis Langue. Si tu appuies sur le micro pour un exercice, la reconnaissance vocale est fournie par ton navigateur. Certains navigateurs envoient alors l'audio à leur propre service.</p>
         {UNITS.map((unit, ui) => (
           <section key={unit.id} className="mb-12">
             <div className="btn-3d mb-10 border-primary-shade bg-primary p-5 text-primary-foreground">
