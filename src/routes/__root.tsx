@@ -93,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" },
+      { rel: "stylesheet", href: `${import.meta.env.BASE_URL}nunito.css` },
     ],
   }),
   shellComponent: RootShell,
